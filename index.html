@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casos de Racismo em Pernambuco — Pesquisa Escolar</title>
+  <meta name="description" content="Site para apresentação escolar com casos recentes e emblemáticos de racismo em Pernambuco. Traz linha do tempo, filtros, sumários e referências." />
+  <!-- ===== CSS (2ª linguagem) ===== -->
+  <style>
+    :root{
+      --bg:#0f172a;        /* slate-900 */
+      --panel:#111827;     /* gray-900 */
+      --muted:#94a3b8;     /* slate-400 */
+      --text:#e5e7eb;      /* gray-200 */
+      --accent:#22c55e;    /* green-500 */
+      --accent-2:#38bdf8;  /* sky-400 */
+      --danger:#ef4444;    /* red-500 */
+      --card:#0b1224;
+      --ring: 0 0 0 3px rgba(34,197,94,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+      background:radial-gradient(1200px 800px at 10% -10%, #111827 0, #0b1224 40%, var(--bg) 100%);
+      color:var(--text); line-height:1.5;
+    }
+    a{color:var(--accent-2); text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      position:sticky; top:0; z-index:10; backdrop-filter:saturate(140%) blur(8px);
+      background:rgba(15,23,42,.8); border-bottom:1px solid rgba(148,163,184,.2);
+    }
+    .wrap{max-width:1080px; margin:0 auto; padding:18px 16px}
+    .title{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    .logo{width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); display:grid; place-items:center; font-weight:700;}
+    h1{font-size:clamp(22px, 2.6vw, 34px); margin:0}
+    .subtitle{color:var(--muted); font-size:clamp(12px,1.6vw,15px)}
+
+    /* Controls */
+    .controls{display:grid; grid-template-columns:1fr 140px 160px 160px; gap:12px; margin-top:14px}
+    .input, select{
+      width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(148,163,184,.25);
+      background:var(--panel); color:var(--text); outline:none; transition:.15s;
+    }
+    .input:focus, select:focus{box-shadow:var(--ring); border-color:rgba(34,197,94,.5)}
+    .chip{display:inline-flex; align-items:center; gap:8px; background:rgba(56,189,248,.12); color:#d1f3ff; padding:6px 10px; border-radius:999px; font-size:12px;}
+
+    /* Cards */
+    .grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:14px; margin-top:18px}
+    .card{grid-column:span 12; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0)); border:1px solid rgba(148,163,184,.18); border-radius:18px; padding:16px; position:relative}
+    @media(min-width:720px){ .card{grid-column:span 6} }
+    @media(min-width:980px){ .card{grid-column:span 4} }
+    .badge{position:absolute; top:14px; right:14px; padding:5px 9px; border-radius:999px; font-size:12px; font-weight:600}
+    .badge.racismo{background:rgba(239,68,68,.15); color:#fecaca; border:1px solid rgba(239,68,68,.35)}
+    .badge.injuria{background:rgba(56,189,248,.12); color:#d1f3ff; border:1px solid rgba(56,189,248,.35)}
+    .badge.intolerancia{background:rgba(245,158,11,.12); color:#ffe8b5; border:1px solid rgba(245,158,11,.35)}
+    .when{color:var(--muted); font-size:13px}
+    .where{display:flex; gap:6px; align-items:center; color:#d1fae5; font-size:13px}
+    .title-sm{font-size:18px; margin:8px 0 6px;}
+    .meta{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 10px}
+    .meta .pill{font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(148,163,184,.16); color:#e2e8f0; border:1px dashed rgba(148,163,184,.28)}
+
+    .empty{opacity:.7; text-align:center; padding:40px 10px}
+
+    /* Footer */
+    footer{margin-top:26px; border-top:1px solid rgba(148,163,184,.2)}
+    .ref-list{columns:1; gap:18px;}
+    @media(min-width:720px){.ref-list{columns:2}}
+    .ref-list li{break-inside:avoid; margin:6px 0}
+
+    /* small helper */
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <div class="logo" aria-hidden="true">PE</div>
+        <div>
+          <h1>Casos de Racismo em Pernambuco</h1>
+          <div class="subtitle">Linha do tempo, filtros e referências, dados atualizados em <strong>19 de agosto de 2025</strong>.</div>
+        </div>
+      </div>
+
+      <!-- ===== Controls / Filtros ===== -->
+      <div class="controls" role="region" aria-label="filtros">
+        <label class="sr-only" for="q">Buscar</label>
+        <input id="q" class="input" placeholder="Pesquisar por pessoa, local, palavra-chave… (ex: Caruaru, Miguel)" />
+
+        <label class="sr-only" for="ano">Ano</label>
+        <select id="ano">
+          <option value="">Ano</option>
+          <option>2025</option>
+          <option>2024</option>
+          <option>2023</option>
+          <option>2022</option>
+          <option>2020</option>
+        </select>
+
+        <label class="sr-only" for="cidade">Cidade</label>
+        <select id="cidade">
+          <option value="">Cidade</option>
+          <option>Recife</option>
+          <option>Caruaru</option>
+          <option>Jaboatão dos Guararapes</option>
+          <option>Porto Alegre (RS) — envolvendo clube de PE</option>
+        </select>
+
+        <label class="sr-only" for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="">Tipo</option>
+          <option value="racismo">Racismo</option>
+          <option value="injuria racial">Injúria racial</option>
+          <option value="intolerancia religiosa">Intolerância religiosa</option>
+        </select>
+      </div>
+
+      <!-- Link para nova seção -->
+      <nav style="margin-top:12px;">
+        <a href="#midia">Mídia e Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="wrap">
+    <p class="chip" style="margin-top:6px">⚠️ Tema sério: linguagem respeitosa e foco educativo.</p>
+
+    <section id="cards" class="grid" aria-live="polite"></section>
+    <div id="empty" class="empty" hidden>Nenhum resultado com os filtros atuais. Tente limpar os filtros ou usar outras palavras.</div>
+
+    <!-- ===== Nova seção: Mídia e Contato ===== -->
+    <section id="midia" class="grid" style="margin-top:40px">
+      <div class="card" style="grid-column:span 12;">
+        <h2 class="title-sm">Mídia e Contato</h2>
+        <p>Aqui está um vídeo que fizemos sobre esse tema:</p>
+
+        <!-- Vídeo YouTube embed -->
+        <iframe width="560" height="315" 
+          src="https://www.youtube.com/embed/4vfOVSPfDoU" 
+          title="YouTube video player" 
+          frameborder="0" 
+          allowfullscreen
+          style="max-width:100%; border-radius:12px">
+        </iframe>
+
+        <p style="margin-top:12px">Me siga no Instagram:</p>
+        <a href="https://www.instagram.com/viniizao079_/" target="_blank" 
+           style="display:inline-block; padding:10px 20px; background:#E1306C; color:white; border-radius:12px; text-decoration:none; font-weight:bold;">
+          Instagram
+        </a>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <h2 style="margin:22px 0 10px">Referências</h2>
+      <ol class="ref-list">
+        <li><a href="https://www.cnnbrasil.com.br/nacional/macaca-policia-investiga-caso-de-injuria-racial-contra-miss-em-pernambuco/" target="_blank" rel="noopener">CNN Brasil, Polícia investiga injúria racial contra miss em Jaboatão dos Guararapes (22/11/2024).</a></li>
+        <li><a href="https://portal.mppe.mp.br/w/em-acao-penal-do-mppe-justica-condena-mulher-pelo-crime-de-racismo-contra-uma-familia" target="_blank" rel="noopener">MPPE, Condenação por crime de racismo em Caruaru (22/07/2024).</a></li>
+        <li><a href="https://www.cbnrecife.com/artigo/tjpe-condena-mulher-a-pagar-r-10-mil-por-chamar-zelador-de-predio-de-macaco" target="_blank" rel="noopener">CBN Recife, TJPE condena mulher por injúria racial contra zelador no Recife (12/06/2025).</a></li>
+        <li><a href="https://www.folhape.com.br/esportes/central-e-punido-com-tres-jogos-sem-torcida-por-caso-de-racismo-na/428056/" target="_blank" rel="noopener">Folha de Pernambuco, Central punido por injúria racial no Lacerdão, Caruaru (30/07/2025).</a></li>
+        <li><a href="https://sportrecife.com.br/o-clube/nota-oficial-caso-de-racismo-em-internacional-x-sport-em-porto-alegre/" target="_blank" rel="noopener">Sport Club do Recife, Nota de repúdio a ato racista sofrido pela equipe feminina (31/03/2025).</a></li>
+        <li><a href="https://agenciabrasil.ebc.com.br/geral/noticia/2023-06/historia-de-racismo-e-morte-de-menino-no-recife-faz-3-anos-sem-punicao" target="_blank" rel="noopener">Agência Brasil, Caso Miguel (2020) e debate sobre racismo estrutural (02/06/2023).</a></li>
+        <li><a href="https://www.cbnrecife.com/artigo/pernambuco-registra-nove-casos-de-intolerancia-religiosa-em-2024-diz-sds" target="_blank" rel="noopener">CBN Recife, Intolerância religiosa registrada pela SDS-PE (dados de 2024).</a></li>
+      </ol>
+      <p class="subtitle" style="margin-top:8px">Observação: este site é um recorte para apresentação escolar, os links acima levam às matérias e notas oficiais consultadas.</p>
+    </footer>
+  </main>
+
+  <!-- ===== JavaScript (3ª linguagem) ===== -->
+  <script>
+  // Base de casos (resumo objetivo, com fonte em "ref")
+  const cases = [
+    {
+      id: 'miss-jaboatao-2024',
+      titulo: 'Injúria racial contra miss em condomínio',
+      data: '2024-11-22',
+      ano: 2024,
+      cidade: 'Jaboatão dos Guararapes',
+      tipo: 'injuria racial',
+      resumo: 'Durante discussão em condomínio, a vítima foi chamada de “macaca”. Polícia Civil abriu investigação.',
+      atores: ['Lenita Dellary (vítima)'],
+      desfecho: 'Investigação em andamento à época da publicação.',
+      ref: 'https://www.cnnbrasil.com.br/nacional/macaca-policia-investiga-caso-de-injuria-racial-contra-miss-em-pernambuco/'
+    },
+    {
+      id: 'caruaru-condenacao-2024',
+      titulo: 'Condenação por crime de racismo em Caruaru',
+      data: '2024-07-22',
+      ano: 2024,
+      cidade: 'Caruaru',
+      tipo: 'racismo',
+      resumo: 'Mulher condenada por ofensas racistas e perseguições contra família por cerca de dois anos.',
+      atores: ['4ª Vara Criminal de Caruaru', 'MPPE'],
+      desfecho: 'Pena de 10 anos e 6 meses de reclusão (decisão de 22/07/2024).',
+      ref: 'https://portal.mppe.mp.br/w/em-acao-penal-do-mppe-justica-condena-mulher-pelo-crime-de-racismo-contra-uma-familia'
+    },
+    {
+      id: 'recife-zelador-2025',
+      titulo: 'TJPE condena moradora por injúria racial contra zelador',
+      data: '2025-06-12',
+      ano: 2025,
+      cidade: 'Recife',
+      tipo: 'injuria racial',
+      resumo: 'Moradora chamou o trabalhador de “macaco” e registrou ofensa em livro do condomínio.',
+      atores: ['TJPE', 'Naise Lopes de Luna (acusada)'],
+      desfecho: 'Indenização civil fixada em R$ 10 mil à vítima.',
+      ref: 'https://www.cbnrecife.com/artigo/tjpe-condena-mulher-a-pagar-r-10-mil-por-chamar-zelador-de-predio-de-macaco'
+    },
+    {
+      id: 'central-punicao-2025',
+      titulo: 'Central (Caruaru) punido por injúria racial no estádio',
+      data: '2025-07-30',
+      ano: 2025,
+      cidade: 'Caruaru',
+      tipo: 'injuria racial',
+      resumo: 'Time recebe punição de 3 jogos sem torcida e multa após atos contra goleiro adversário.',
+      atores: ['Central Sport Club', 'TJD-PE'],
+      desfecho: 'Portões fechados por 3 jogos + multa de R$ 50 mil.',
+      ref: 'https://www.folhape.com.br/esportes/central-e-punido-com-tres-jogos-sem-torcida-por-caso-de-racismo-na/428056/'
+    },
+    {
+      id: 'sport-nota-2025',
+      titulo: 'Nota de repúdio do Sport por ato racista em jogo fora do estado',
+      data: '2025-03-31',
+      ano: 2025,
+      cidade: 'Porto Alegre (RS) — envolvendo clube de PE',
+      tipo: 'injuria racial',
+      resumo: 'Banana arremessada na direção do banco do Sport (Feminino) em partida no RS; clube pernambucano publica nota.',
+      atores: ['Sport Club do Recife'],
+      desfecho: 'Clube cobra punição e providências das autoridades esportivas.',
+      ref: 'https://sportrecife.com.br/o-clube/nota-oficial-caso-de-racismo-em-internacional-x-sport-em-porto-alegre/'
+    },
+    {
+      id: 'caso-miguel-2020',
+      titulo: 'Caso Miguel (Recife, 2020) e o debate sobre racismo estrutural',
+      data: '2020-06-02',
+      ano: 2020,
+      cidade: 'Recife',
+      tipo: 'racismo',
+      resumo: 'Morte do menino Miguel Otávio (5) virou símbolo de debate nacional sobre raça, classe e responsabilidades.',
+      atores: ['Miguel Otávio', 'Mãe Mirtes Renata', 'Sari Corte Real'],
+      desfecho: 'Processos judiciais tiveram desdobramentos posteriores; caso segue citado como emblemático.',
+      ref: 'https://agenciabrasil.ebc.com.br/geral/noticia/2023-06/historia-de-racismo-e-morte-de-menino-no-recife-faz-3-anos-sem-punicao'
+    },
+    {
+      id: 'intolerancia-religiosa-2024',
+      titulo: 'Intolerância religiosa registrada pela SDS-PE',
+      data: '2024-12-15',
+      ano: 2024,
+      cidade: 'Recife',
+      tipo: 'intolerancia religiosa',
+      resumo: 'Nove casos documentados de ataques e discriminação religiosa.',
+      atores: ['Secretaria de Defesa Social de PE'],
+      desfecho: 'Casos registrados para acompanhamento e prevenção.',
+      ref: 'https://www.cbnrecife.com/artigo/pernambuco-registra-nove-casos-de-intolerancia-religiosa-em-2024-diz-sds'
+    }
+  ];
+
+  const cardsContainer = document.getElementById('cards');
+  const emptyContainer = document.getElementById('empty');
+  const qInput = document.getElementById('q');
+  const anoSelect = document.getElementById('ano');
+  const cidadeSelect = document.getElementById('cidade');
+  const tipoSelect = document.getElementById('tipo');
+
+  function renderCards(){
+    const q = qInput.value.toLowerCase();
+    const ano = anoSelect.value;
+    const cidade = cidadeSelect.value;
+    const tipo = tipoSelect.value;
+
+    const filtered = cases.filter(c => 
+      (!q || c.titulo.toLowerCase().includes(q) || c.resumo.toLowerCase().includes(q) || c.atores.join(' ').toLowerCase().includes(q)) &&
+      (!ano || c.ano==ano) &&
+      (!cidade || c.cidade==cidade) &&
+      (!tipo || c.tipo==tipo)
+    );
+
+    cardsContainer.innerHTML = '';
+    if(filtered.length === 0){
+      emptyContainer.hidden = false;
+      return;
+    }
+    emptyContainer.hidden = true;
+
+    filtered.forEach(c=>{
+      const card = document.createElement('div');
+      card.className='card';
+      const badgeColor = c.tipo==='racismo'?'racismo':c.tipo==='injuria racial'?'injuria':'intolerancia';
+      card.innerHTML = `
+        <span class="badge ${badgeColor}">${c.tipo}</span>
+        <h3 class="title-sm">${c.titulo}</h3>
+        <p class="when">${c.data}</p>
+        <div class="where">${c.cidade}</div>
+        <p>${c.resumo}</p>
+        <div class="meta">${c.atores.map(a=>`<span class="pill">${a}</span>`).join('')}</div>
+        <p><a href="${c.ref}" target="_blank">Fonte</a></p>
+      `;
+      cardsContainer.appendChild(card);
+    });
+  }
+
+  [qInput, anoSelect, cidadeSelect, tipoSelect].forEach(el=>{
+    el.addEventListener('input', renderCards);
+  });
+
+  renderCards();
+  </script>
+</body>
+</html>
